@@ -1,42 +1,497 @@
 [
   {
-    "id": 1,
-    "title": "Game-related Website",
-    "description": "A website to help Warframe players on different aspects of their games.",
-    "details": "**Features:**\n\n- Inventory management and optimization\n- Build tracking and sharing\n- Real-time game data integration\n\n**Architecture:**\n\n- **Backend:** FastAPI with PostgreSQL for data persistence\n- **Frontend:** Vue 3 with TypeScript for a responsive UI\n- **API:** RESTful design with automatic OpenAPI documentation",
-    "imageUrl": null,
-    "projectUrl": null,
-    "githubUrl": "https://github.com/OnyxALeroy/Cephalon-Onni",
-    "technologies": "Python, FastAPI, Vue (TS), CSS, PostgreSQL"
+    "slug": "data-collection-platform",
+    "kind": "pro",
+    "featured": true,
+    "period": { "start": "2026-03", "end": null },
+    "title": {
+      "fr": "Plateforme de collecte et de contrôle de données statistiques",
+      "en": "Statistical data collection & validation platform"
+    },
+    "context": {
+      "fr": "Administration publique — enseignement supérieur. Chaque année, des centaines d'établissements transmettent leurs fichiers de données (inscriptions, diplômes) via un portail web ; la plateforme les contrôle et produit comptes rendus et archives.",
+      "en": "Public administration — higher education. Every year, hundreds of institutions upload their data files (enrolments, degrees) through a web portal; the platform validates them and produces reports and archives."
+    },
+    "summary": {
+      "fr": "Conception from scratch d'un backend Java 21 / Spring Boot remplaçant des traitements ETL legacy : réception de fichiers hétérogènes, centaines de contrôles SQL, comptes rendus et archives.",
+      "en": "Designed from scratch a Java 21 / Spring Boot backend replacing legacy ETL jobs: heterogeneous file intake, hundreds of SQL checks, reports and archives."
+    },
+    "role": {
+      "fr": "Développeur principal du nouveau backend de traitement (≈ 2/3 des commits), contributions sur le portail Symfony, les scripts SQL, l'outillage et l'infrastructure Docker.",
+      "en": "Lead developer of the new processing backend (≈ 2/3 of commits), contributions to the Symfony portal, SQL scripts, tooling and Docker infrastructure."
+    },
+    "highlights": {
+      "fr": [
+        "Pipeline en cinq phases (réception, contrôles, comptes rendus, synthèse, archives finales) exposé en services SOAP et appelé par le portail web.",
+        "Détection automatique du format (CSV, XLS/XLSX, fichiers positionnels) et de l'encodage, validation ligne à ligne pilotée par des modèles.",
+        "Orchestrateur master/workers multi-threadé avec sémaphores pour borner la charge, multi-datasource PostgreSQL (Hibernate, HikariCP).",
+        "Génération de comptes rendus JasperReports et Excel (Apache POI), logs métier séparés des logs techniques.",
+        "Mode d'exécution pas-à-pas des contrôles et barres de progression par étape dans le portail Symfony.",
+        "Outil Python de graphe de dépendances entre contrôles SQL ; optimisation de requêtes (CTE) ; dumps chiffrés et healthchecks Docker.",
+        "Tests JUnit 5 / Mockito, tests de non-régression, corrections des alertes SonarQube et documentation PlantUML."
+      ],
+      "en": [
+        "Five-phase pipeline (intake, checks, reports, summary, final archives) exposed as SOAP services and called by the web portal.",
+        "Automatic format (CSV, XLS/XLSX, fixed-width files) and encoding detection, model-driven line-by-line validation.",
+        "Multi-threaded master/workers orchestrator with semaphores to bound load, multiple PostgreSQL datasources (Hibernate, HikariCP).",
+        "JasperReports and Excel (Apache POI) report generation, business logs separated from technical logs.",
+        "Step-by-step execution mode for checks and per-step progress bars in the Symfony portal.",
+        "Python tool building the dependency graph between SQL checks; query optimization (CTEs); encrypted dumps and Docker healthchecks.",
+        "JUnit 5 / Mockito tests, regression testing, SonarQube fixes and PlantUML documentation."
+      ]
+    },
+    "stack": ["Java", "Spring Boot", "Hibernate", "SOAP", "PostgreSQL", "JasperReports", "Apache POI", "JUnit", "Mockito", "PHP", "Symfony", "Twig", "Python", "Docker", "GitLab CI", "SonarQube", "Playwright"],
+    "company": "Actimage",
+    "confidential": true,
+    "links": {},
+    "image": null
   },
   {
-    "id": 2,
-    "title": "RPG in C",
-    "description": "A school project, coding a video game using C, from scratch (and with SDL2).",
-    "details": "**Gameplay:**\n\n- Turn-based combat system\n- Inventory and equipment management\n- Multiple enemy types with different behaviors\n- Save / load game functionality\n\n**Technical Details:**\n\n- Custom game loop and event handling\n- Manual memory management\n- Sprite rendering with SDL2 textures\n- Collision detection system",
-    "imageUrl": null,
-    "projectUrl": null,
-    "githubUrl": "https://github.com/OnyxALeroy/PP2I2-RPG",
-    "technologies": "C, SDL2"
+    "slug": "national-registry-modernization",
+    "kind": "pro",
+    "featured": false,
+    "period": { "start": "2026-09", "end": "2026-10" },
+    "title": {
+      "fr": "Modernisation d'un référentiel national d'identifiants",
+      "en": "Modernization of a national ID registry"
+    },
+    "context": {
+      "fr": "Administration publique — enseignement supérieur. Application legacy multi-services (≈ 7 services Spring, batchs, SPA Angular, SSO, passerelle d'API) reprise d'un précédent prestataire.",
+      "en": "Public administration — higher education. Legacy multi-service application (≈ 7 Spring services, batch jobs, Angular SPA, SSO, API gateway) taken over from a previous contractor."
+    },
+    "summary": {
+      "fr": "Mise à niveau technique complète : Java 17 → 21, Spring Boot 3 → 4 sur l'ensemble des modules, montée de version Keycloak et refonte de l'authentification JWT.",
+      "en": "Full technical upgrade: Java 17 → 21, Spring Boot 3 → 4 across all modules, Keycloak upgrade and JWT authentication rework."
+    },
+    "role": {
+      "fr": "Développeur en charge de la migration et du traitement de l'obsolescence.",
+      "en": "Developer in charge of the migration and obsolescence remediation."
+    },
+    "highlights": {
+      "fr": [
+        "Migration de tous les services et batchs vers Java 21 et Spring Boot 4 (plusieurs centaines de fichiers), remplacement des librairies obsolètes (EasyMock/PowerMock, ancien driver MySQL).",
+        "Abandon de l'adaptateur Keycloak déprécié au profit d'une validation standard des jetons JWT via JWKS, côté API et côté frontend Angular.",
+        "Makefile unifié pour le build parallèle, la base de données, les batchs, les tests (dont Gatling) et l'analyse Sonar.",
+        "Rédaction des guides de migration à destination de l'exploitation."
+      ],
+      "en": [
+        "Migrated every service and batch job to Java 21 and Spring Boot 4 (several hundred files), replaced obsolete libraries (EasyMock/PowerMock, old MySQL driver).",
+        "Dropped the deprecated Keycloak adapter in favour of standard JWT validation through JWKS, on both the API and the Angular front-end.",
+        "Unified Makefile for parallel builds, database tasks, batch jobs, tests (including Gatling) and Sonar analysis.",
+        "Wrote migration guides for the operations team."
+      ]
+    },
+    "stack": ["Java", "Spring Boot", "Hibernate", "MySQL", "Keycloak", "JWT", "Angular", "TypeScript", "Docker", "GitLab CI", "SonarQube", "Gatling", "Make"],
+    "company": "Actimage",
+    "confidential": true,
+    "links": {},
+    "image": null
   },
   {
-    "id": 3,
-    "title": "TODO App",
-    "description": "An Android app in Java to handle TODOs, sending notifications and handling tags.",
-    "details": "**Features:**\n\n- Create, edit, and delete tasks with ease\n- Tag-based organization system\n- Push notifications for upcoming deadlines\n- Persistent local storage\n- Material Design UI\n\n**Implementation:**\n\n- Built with Android SDK and Java\n- SQLite database for offline storage\n- AlarmManager for scheduled notifications\n- RecyclerView with custom adapter patterns",
-    "imageUrl": null,
-    "projectUrl": null,
-    "githubUrl": "https://github.com/OnyxALeroy/todo-app",
-    "technologies": "Java, Android Studio, CSS"
+    "slug": "heritage-management-app",
+    "kind": "pro",
+    "featured": true,
+    "period": { "start": "2026-09", "end": null },
+    "title": {
+      "fr": "Application de gestion de patrimoine mémoriel",
+      "en": "Memorial heritage management application"
+    },
+    "context": {
+      "fr": "Établissement public chargé de la mémoire et du patrimoine. Application métier de gestion des fiches individuelles, des sites et sépultures, de leur entretien et des budgets associés.",
+      "en": "Public body in charge of memory and heritage. Business application managing individual records, sites and graves, their maintenance and related budgets."
+    },
+    "summary": {
+      "fr": "Développement full-stack Symfony 7.4 / PHP 8.5 dans une équipe de 5 à 6 développeurs : archivage, workflows de validation, commandes, exports asynchrones, pilotage budgétaire et gestion des comptes.",
+      "en": "Full-stack Symfony 7.4 / PHP 8.5 development in a team of 5 to 6 developers: archiving, validation workflows, ordering, async exports, budget dashboard and account management."
+    },
+    "role": {
+      "fr": "Développeur full-stack, deuxième contributeur du projet sur la période.",
+      "en": "Full-stack developer, second-largest contributor over the period."
+    },
+    "highlights": {
+      "fr": [
+        "Module de commandes avec workflow de statuts, filtres et génération de bons de commande.",
+        "Module de pilotage budgétaire : recherche de sites, fiche budget par site, export tableur, droits d'accès dédiés.",
+        "Authentification et gestion des comptes : activation, réinitialisation du mot de passe, espace « Mon compte », administration des utilisateurs.",
+        "Droits fins centralisés dans des Voters Symfony et cloisonnement par secteur ; protection CSRF par attributs.",
+        "Archivage des sites, workflow de demandes de validation et de suppression, gestion des référentiels avec réduction du nombre de requêtes.",
+        "Génération asynchrone des exports vers une base patrimoniale externe (Symfony Messenger), historique des modifications.",
+        "Code sous PHPStan niveau 9 et Rector, tests PHPUnit et parcours E2E Playwright par rôle, CI Jenkins."
+      ],
+      "en": [
+        "Ordering module with a status workflow, filters and purchase-order generation.",
+        "Budget dashboard: site search, per-site budget sheet, spreadsheet export, dedicated access rights.",
+        "Authentication and account management: activation, password reset, “My account” page, user administration.",
+        "Fine-grained permissions centralized in Symfony Voters with per-sector scoping; attribute-based CSRF protection.",
+        "Site archiving, validation and deletion request workflow, reference-data management with fewer queries.",
+        "Asynchronous export generation to an external heritage database (Symfony Messenger), change history.",
+        "Code under PHPStan level 9 and Rector, PHPUnit tests and per-role Playwright E2E journeys, Jenkins CI."
+      ]
+    },
+    "stack": ["PHP", "Symfony", "Doctrine", "Twig", "Stimulus", "Tailwind CSS", "PostgreSQL", "PHPUnit", "Playwright", "TypeScript", "PHPStan", "Rector", "Docker", "Jenkins"],
+    "company": "Actimage",
+    "confidential": true,
+    "links": {},
+    "image": null
   },
   {
-    "id": 4,
-    "title": "AI to play Pacman",
-    "description": "An AI, which plays Pacman, recreated in Unity.",
-    "details": "**AI Behavior:**\n\n- Pathfinding algorithm to navigate the maze\n- Decision-making for ghost evasion and pellet collection\n- Prioritisation of power pellets to turn the tide\n\n**Technical Details:**\n\n- Built with Unity 2D and Universal Render Pipeline\n- Custom C# scripts for game logic and AI\n- Unity Input System for optional manual controls\n- 2D sprite-based rendering with lit materials",
-    "imageUrl": null,
-    "projectUrl": null,
-    "githubUrl": "https://github.com/OnyxALeroy/IA-Pacman",
-    "technologies": "C#, Unity"
+    "slug": "investment-tracking-platform",
+    "kind": "pro",
+    "featured": false,
+    "period": { "start": "2026-10", "end": "2026-11" },
+    "title": {
+      "fr": "Plateforme de suivi d'investissements publics",
+      "en": "Public investment tracking platform"
+    },
+    "context": {
+      "fr": "Administration publique — enseignement supérieur et recherche. Plateforme de suivi et d'analyse des projets financés par un programme national d'investissement.",
+      "en": "Public administration — higher education and research. Platform to monitor and analyse projects funded by a national investment programme."
+    },
+    "summary": {
+      "fr": "Maintenance évolutive full-stack d'une application Angular / Spring Boot / PostgreSQL reprise d'un autre prestataire.",
+      "en": "Full-stack evolutive maintenance of an Angular / Spring Boot / PostgreSQL application taken over from another contractor."
+    },
+    "role": {
+      "fr": "Développeur full-stack, évolutions sur les trois couches (frontend, API, base de données).",
+      "en": "Full-stack developer, changes across all three layers (front-end, API, database)."
+    },
+    "highlights": {
+      "fr": [
+        "Nouvelles règles de validation métier sur les établissements, avec migrations Flyway et exceptions dédiées.",
+        "Évolution des modèles d'import/export CSV et tableur, nouveau champ de regroupement propagé de bout en bout.",
+        "Enrichissement des critères de recherche et des résultats, interface conforme au Système de Design de l'État.",
+        "Travail dans un écosystème multi-dépôts (sous-modules git), CI GitLab et images Docker."
+      ],
+      "en": [
+        "New business validation rules on institutions, with Flyway migrations and dedicated exceptions.",
+        "Updated CSV and spreadsheet import/export templates, new grouping field carried end-to-end.",
+        "Richer search criteria and results, UI following the French government design system.",
+        "Worked in a multi-repository setup (git submodules), GitLab CI and Docker images."
+      ]
+    },
+    "stack": ["Angular", "TypeScript", "Java", "Spring Boot", "JDBI", "PostgreSQL", "Flyway", "Docker", "GitLab CI"],
+    "company": "Actimage",
+    "confidential": true,
+    "links": {},
+    "image": null
+  },
+  {
+    "slug": "scrutinclair",
+    "kind": "perso",
+    "featured": true,
+    "period": { "start": "2026-10", "end": null },
+    "title": {
+      "fr": "ScrutinClair",
+      "en": "ScrutinClair"
+    },
+    "context": {
+      "fr": "Projet civique personnel : rendre lisibles les votes de l'Assemblée nationale et du Sénat.",
+      "en": "Personal civic-tech project: making French parliamentary votes easy to understand."
+    },
+    "summary": {
+      "fr": "Application Symfony qui importe les open data parlementaires, montre comment chaque groupe politique a voté et génère des résumés vulgarisés des textes avec un LLM local.",
+      "en": "Symfony application that imports parliamentary open data, shows how each political group voted and generates plain-language summaries of bills with a local LLM."
+    },
+    "role": {
+      "fr": "Conception et développement en solo.",
+      "en": "Solo design and development."
+    },
+    "highlights": {
+      "fr": [
+        "Parseurs pour les archives open data de l'Assemblée nationale, les dumps SQL et les pages de scrutin du Sénat ; mise à jour quotidienne.",
+        "Rapprochement des élus entre sources et classement thématique des textes.",
+        "Titres courts et résumés générés par un LLM local (Ollama), reprise sur interruption, mode allégé sans IA.",
+        "Verrous Symfony Lock contre les imports concurrents, page d'administration des imports.",
+        "Une trentaine de fichiers de tests PHPUnit, CI GitHub Actions (lint, migrations, tests sur PostgreSQL)."
+      ],
+      "en": [
+        "Parsers for National Assembly open-data archives, Senate SQL dumps and Senate vote pages; daily updates.",
+        "Cross-source matching of members of parliament and thematic classification of bills.",
+        "Short titles and summaries generated by a local LLM (Ollama), resumable processing, lightweight mode without AI.",
+        "Symfony Lock to prevent concurrent imports, admin page for imports.",
+        "About thirty PHPUnit test files, GitHub Actions CI (lint, migrations, tests against PostgreSQL)."
+      ]
+    },
+    "stack": ["PHP", "Symfony", "Doctrine", "Twig", "PostgreSQL", "Ollama", "Docker", "PHPUnit", "GitHub Actions"],
+    "company": null,
+    "confidential": false,
+    "links": { "github": "https://github.com/OnyxALeroy/ScrutinClair" },
+    "image": null
+  },
+  {
+    "slug": "cephalon-onni",
+    "kind": "perso",
+    "featured": true,
+    "period": { "start": "2025-12", "end": null },
+    "title": {
+      "fr": "Cephalon-Onni",
+      "en": "Cephalon-Onni"
+    },
+    "context": {
+      "fr": "Site compagnon pour les joueurs de Warframe.",
+      "en": "Companion website for Warframe players."
+    },
+    "summary": {
+      "fr": "Application web FastAPI + Vue 3 pour gérer son inventaire, créer et partager des builds, consulter les tables de butin et l'état du monde en jeu.",
+      "en": "FastAPI + Vue 3 web app to manage your inventory, create and share builds, browse loot tables and the in-game world state."
+    },
+    "role": {
+      "fr": "Créateur et contributeur principal (plus de 100 commits, un co-contributeur).",
+      "en": "Creator and main contributor (100+ commits, one co-contributor)."
+    },
+    "highlights": {
+      "fr": [
+        "Import des données de jeu (warframes, armes, mods, reliques, missions, recettes…) dans PostgreSQL via scraping et chargeurs dédiés.",
+        "Architecture à trois bases : PostgreSQL pour le référentiel, MongoDB pour les utilisateurs, inventaires et builds, Redis pour le cache.",
+        "Backend async (SQLAlchemy, asyncpg, Alembic) en repository pattern, authentification JWT.",
+        "Éditeur de builds, inventaire, tables de butin, état du monde et panneau d'administration côté Vue 3.",
+        "Environnement complet sous Docker Compose."
+      ],
+      "en": [
+        "Game data (warframes, weapons, mods, relics, missions, recipes…) imported into PostgreSQL through scraping and dedicated loaders.",
+        "Three-database architecture: PostgreSQL for reference data, MongoDB for users, inventories and builds, Redis for caching.",
+        "Async backend (SQLAlchemy, asyncpg, Alembic) using the repository pattern, JWT authentication.",
+        "Build editor, inventory, loot tables, world state and admin panel in Vue 3.",
+        "Full environment under Docker Compose."
+      ]
+    },
+    "stack": ["Python", "FastAPI", "Vue.js", "TypeScript", "PostgreSQL", "MongoDB", "Redis", "JWT", "Docker"],
+    "company": null,
+    "confidential": false,
+    "links": { "github": "https://github.com/OnyxALeroy/Cephalon-Onni" },
+    "image": null
+  },
+  {
+    "slug": "seven-demiurges",
+    "kind": "perso",
+    "featured": false,
+    "period": { "start": "2026-11", "end": null },
+    "title": {
+      "fr": "Seven Demiurges",
+      "en": "Seven Demiurges"
+    },
+    "context": {
+      "fr": "Prototype de jeu vidéo personnel, en cours.",
+      "en": "Personal video game prototype, in progress."
+    },
+    "summary": {
+      "fr": "RPG au tour par tour en Java / libGDX, avec un système de combat original basé sur une ligne de temps et des bonus de timing.",
+      "en": "Turn-based RPG in Java / libGDX, with an original combat system built on a timeline and timing bonuses."
+    },
+    "role": {
+      "fr": "Game design et développement en solo.",
+      "en": "Solo game design and development."
+    },
+    "highlights": {
+      "fr": [
+        "Système de tour à « crans » sur une ligne de temps, bonus de timing sur les actions du joueur.",
+        "IA ennemie et planification des tours.",
+        "Tests JUnit 5 sur le moteur de combat (horloge, plan de tour, IA, entrées).",
+        "Documentation de conception du système de combat."
+      ],
+      "en": [
+        "Timeline-based “notch” turn system with timing bonuses on player actions.",
+        "Enemy AI and turn planning.",
+        "JUnit 5 tests on the combat engine (clock, turn plan, AI, input).",
+        "Design documentation for the combat system."
+      ]
+    },
+    "stack": ["Java", "libGDX", "Gradle", "JUnit"],
+    "company": null,
+    "confidential": false,
+    "links": { "github": "https://github.com/OnyxALeroy/Seven-Demiurges" },
+    "image": null
+  },
+  {
+    "slug": "density-classification",
+    "kind": "perso",
+    "featured": false,
+    "period": { "start": "2025-10", "end": "2026-07" },
+    "title": {
+      "fr": "Problème de classification de densité",
+      "en": "Density Classification Problem"
+    },
+    "context": {
+      "fr": "Étude algorithmique sur les automates cellulaires.",
+      "en": "Algorithmic study on cellular automata."
+    },
+    "summary": {
+      "fr": "Algorithme génétique en C++ qui fait évoluer des règles d'automates cellulaires élémentaires pour résoudre la tâche de classification de densité.",
+      "en": "C++ genetic algorithm evolving elementary cellular automaton rules to solve the density classification task."
+    },
+    "role": {
+      "fr": "Recherche et implémentation.",
+      "en": "Research and implementation."
+    },
+    "highlights": {
+      "fr": [
+        "Table de règles de 128 entrées (rayon 3) optimisée par algorithme génétique.",
+        "Fitness ré-échantillonnée à chaque génération, sélection par tournoi, croisement en un point, élitisme.",
+        "Résultats exportés en JSON et démarche documentée."
+      ],
+      "en": [
+        "128-entry rule table (radius 3) optimized by a genetic algorithm.",
+        "Fitness re-sampled each generation, tournament selection, single-point crossover, elitism.",
+        "Results exported as JSON, with documented methodology."
+      ]
+    },
+    "stack": ["C++", "Make"],
+    "company": null,
+    "confidential": false,
+    "links": { "github": "https://github.com/OnyxALeroy/density-classification-problem" },
+    "image": null
+  },
+  {
+    "slug": "todo-app",
+    "kind": "perso",
+    "featured": false,
+    "period": { "start": "2025-10", "end": "2026-03" },
+    "title": {
+      "fr": "Todo App (Android)",
+      "en": "Todo App (Android)"
+    },
+    "context": null,
+    "summary": {
+      "fr": "Application Android en Java pour gérer ses tâches, avec étiquettes et notifications.",
+      "en": "Android app in Java to manage tasks, with tags and notifications."
+    },
+    "role": {
+      "fr": "Développement en solo.",
+      "en": "Solo development."
+    },
+    "highlights": {
+      "fr": [
+        "Création, édition et suppression de tâches, organisation par étiquettes.",
+        "Notifications planifiées (AlarmManager) avant les échéances.",
+        "Stockage local SQLite, interface Material Design avec RecyclerView."
+      ],
+      "en": [
+        "Create, edit and delete tasks, tag-based organization.",
+        "Scheduled notifications (AlarmManager) before deadlines.",
+        "Local SQLite storage, Material Design UI with RecyclerView."
+      ]
+    },
+    "stack": ["Java", "Android", "SQLite"],
+    "company": null,
+    "confidential": false,
+    "links": { "github": "https://github.com/OnyxALeroy/todo-app" },
+    "image": null
+  },
+  {
+    "slug": "mini-python-compiler",
+    "kind": "school",
+    "featured": false,
+    "period": { "start": "2025-05", "end": "2025-05" },
+    "title": {
+      "fr": "Mini-compilateur Python",
+      "en": "Mini Python compiler"
+    },
+    "context": {
+      "fr": "Projet d'école — compilation.",
+      "en": "School project — compilers."
+    },
+    "summary": {
+      "fr": "Compilateur d'un sous-ensemble de Python écrit à la main, sans générateur de parseur : lexer, parseur descendant récursif, AST et génération d'assembleur.",
+      "en": "Hand-written compiler for a subset of Python, without parser generators: lexer, recursive-descent parser, AST and assembly generation."
+    },
+    "role": {
+      "fr": "Projet en équipe.",
+      "en": "Team project."
+    },
+    "highlights": {
+      "fr": [
+        "Analyse lexicale et syntaxique écrites à la main.",
+        "Visualisation de l'AST en diagrammes Mermaid.",
+        "Génération de code assembleur, jeux de tests de programmes valides et invalides."
+      ],
+      "en": [
+        "Hand-written lexical and syntax analysis.",
+        "AST visualized as Mermaid diagrams.",
+        "Assembly code generation, test suites of valid and invalid programs."
+      ]
+    },
+    "stack": ["Python", "Assembly"],
+    "company": null,
+    "confidential": false,
+    "links": { "github": "https://github.com/OnyxALeroy/mini-python-compilator" },
+    "image": null
+  },
+  {
+    "slug": "rpg-in-c",
+    "kind": "school",
+    "featured": false,
+    "period": { "start": "2025-01", "end": "2025-03" },
+    "title": {
+      "fr": "RPG en C",
+      "en": "RPG in C"
+    },
+    "context": {
+      "fr": "Projet d'école — développer un jeu vidéo complet en C, sans moteur.",
+      "en": "School project — building a complete video game in C, without an engine."
+    },
+    "summary": {
+      "fr": "Jeu de rôle au tour par tour écrit en C avec SDL2, de la boucle de jeu au rendu des sprites.",
+      "en": "Turn-based role-playing game written in C with SDL2, from the game loop to sprite rendering."
+    },
+    "role": {
+      "fr": "Projet en équipe.",
+      "en": "Team project."
+    },
+    "highlights": {
+      "fr": [
+        "Combat au tour par tour, inventaire et équipement, ennemis aux comportements variés.",
+        "Sauvegarde et chargement de partie.",
+        "Boucle de jeu, gestion des événements et des collisions écrites à la main, gestion manuelle de la mémoire."
+      ],
+      "en": [
+        "Turn-based combat, inventory and equipment, enemies with varied behaviours.",
+        "Save and load system.",
+        "Hand-written game loop, event handling and collision detection, manual memory management."
+      ]
+    },
+    "stack": ["C", "SDL2"],
+    "company": null,
+    "confidential": false,
+    "links": { "github": "https://github.com/OnyxALeroy/PP2I2-RPG" },
+    "image": null
+  },
+  {
+    "slug": "pacman-ai",
+    "kind": "school",
+    "featured": false,
+    "period": { "start": "2025-03", "end": "2025-05" },
+    "title": {
+      "fr": "IA qui joue à Pac-Man",
+      "en": "Pac-Man playing AI"
+    },
+    "context": {
+      "fr": "Projet d'école — intelligence artificielle.",
+      "en": "School project — artificial intelligence."
+    },
+    "summary": {
+      "fr": "Recréation de Pac-Man dans Unity et d'une IA capable d'y jouer seule.",
+      "en": "Pac-Man recreated in Unity, with an AI that plays it on its own."
+    },
+    "role": {
+      "fr": "Projet en équipe.",
+      "en": "Team project."
+    },
+    "highlights": {
+      "fr": [
+        "Recherche de chemin dans le labyrinthe.",
+        "Prise de décision entre fuite des fantômes et collecte des pastilles, priorisation des super-pastilles.",
+        "Scripts C# pour la logique de jeu et l'IA, contrôle manuel optionnel."
+      ],
+      "en": [
+        "Pathfinding through the maze.",
+        "Decision-making between evading ghosts and collecting pellets, prioritizing power pellets.",
+        "C# scripts for game logic and AI, optional manual control."
+      ]
+    },
+    "stack": ["C#", "Unity"],
+    "company": null,
+    "confidential": false,
+    "links": { "github": "https://github.com/OnyxALeroy/IA-Pacman" },
+    "image": null
   }
 ]

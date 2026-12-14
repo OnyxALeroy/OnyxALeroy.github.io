@@ -1,0 +1,30 @@
+[
+  {
+    "id": "telecom-nancy",
+    "school": "Télécom Nancy",
+    "degree": {
+      "fr": "Diplôme d'ingénieur, spécialisation Ingénierie du Logiciel",
+      "en": "Engineering degree, Software Engineering specialization"
+    },
+    "location": { "fr": "Nancy, France", "en": "Nancy, France" },
+    "period": { "start": "2023-09", "end": "2026-02" },
+    "summary": {
+      "fr": "Formation d'ingénieur en informatique avec spécialisation en ingénierie du logiciel.",
+      "en": "Computer engineering program with a specialization in software engineering."
+    }
+  },
+  {
+    "id": "cpge-pt-besancon",
+    "school": "CPGE PT — Besançon",
+    "degree": {
+      "fr": "CPGE PT (Physique-Technologie)",
+      "en": "Preparatory class PT (Physics and Engineering Sciences)"
+    },
+    "location": { "fr": "Besançon, France", "en": "Besançon, France" },
+    "period": { "start": "2021-09", "end": "2023-06" },
+    "summary": {
+      "fr": "Classe préparatoire aux grandes écoles, filière Physique-Technologie.",
+      "en": "Intensive preparatory program for engineering schools, Physics and Engineering Sciences track."
+    }
+  }
+]

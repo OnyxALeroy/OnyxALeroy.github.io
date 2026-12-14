@@ -1,0 +1,20 @@
+[
+  {
+    "id": "actimage",
+    "company": "Actimage",
+    "role": {
+      "fr": "Consultant",
+      "en": "Consultant"
+    },
+    "location": {
+      "fr": "Metz, France",
+      "en": "Metz, France"
+    },
+    "period": { "start": "2026-03", "end": null },
+    "summary": {
+      "fr": "Développement et maintenance d'applications métier pour des clients du secteur public en Java et PHP, au sein d'équipes de 3 à 6 développeurs.",
+      "en": "Development and maintenance of business applications for public-sector clients in Java and PHP, within teams of 3 to 6 developers."
+    },
+    "projects": ["data-collection-platform", "national-registry-modernization", "heritage-management-app", "investment-tracking-platform"]
+  }
+]

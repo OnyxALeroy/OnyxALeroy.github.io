@@ -1,40 +1,40 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="fr">
   <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <style>
-      #app-loader {
-        position: fixed; inset: 0;
-        z-index: 9999;
-        background: var(--bg, #02050a);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-      }
-      #app-loader span {
-        width: 14px; height: 14px;
-        border-radius: 50%;
-        background: #38bdf8;
-        animation: loader-bounce .8s infinite ease-in-out;
-      }
-      #app-loader span:nth-child(2) { animation-delay: .15s; }
-      #app-loader span:nth-child(3) { animation-delay: .3s; }
-      @keyframes loader-bounce {
-        0%,100% { transform: translateY(0); opacity: 0.5; }
-        50% { transform: translateY(-14px); opacity: 1; }
-      }
-    </style>
-    <script type="module" crossorigin src="/assets/index-BpodgkGR.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BJmPUaiE.css">
+    <title>Antoine Dupret — Développeur Full-Stack</title>
+    <meta name="description" content="Développeur full-stack (Java/Spring Boot, Symfony, Vue, Angular). Applications métier, modernisation de code legacy, projets personnels.">
+    <meta name="author" content="Antoine Dupret">
+    <meta name="theme-color" content="#0b0d12">
+    <link rel="canonical" href="https://onyxaleroy.github.io/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Antoine Dupret">
+    <meta property="og:title" content="Antoine Dupret — Développeur Full-Stack">
+    <meta property="og:description" content="Développeur full-stack (Java/Spring Boot, Symfony, Vue, Angular). Applications métier, modernisation de code legacy, projets personnels.">
+    <meta property="og:url" content="https://onyxaleroy.github.io/">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary">
+
+    <script>
+      // Apply the theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var light = stored ? stored === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches
+          if (light) document.documentElement.classList.add('light-mode')
+        } catch (e) {}
+      })()
+    </script>
+    <script type="module" crossorigin src="/assets/index-CC1sdJvk.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DMDUTxpr.css">
   </head>
   <body>
-    <div id="app-loader">
-      <span></span><span></span><span></span>
-    </div>
+    <noscript>Ce site nécessite JavaScript. / This site requires JavaScript.</noscript>
     <div id="app"></div>
   </body>
 </html>

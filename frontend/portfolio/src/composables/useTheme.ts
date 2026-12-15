@@ -1,23 +1,14 @@
 import { ref } from 'vue'
 
-const isDark = ref(true)
-
-function apply() {
-  document.documentElement.classList.toggle('light-mode', !isDark.value)
-}
-
-function init() {
-  const stored = localStorage.getItem('theme')
-  isDark.value = stored !== 'light'
-  apply()
-}
+// The initial class is set by an inline script in index.html (no flash on load).
+const isDark = ref(!document.documentElement.classList.contains('light-mode'))
 
 function toggle() {
   isDark.value = !isDark.value
   localStorage.setItem('theme', isDark.value ? 'dark' : 'light')
-  apply()
+  document.documentElement.classList.toggle('light-mode', !isDark.value)
 }
 
 export function useTheme() {
-  return { isDark, init, toggle }
+  return { isDark, toggle }
 }

@@ -1,19 +1,87 @@
 [
-  { "id": 1, "name": "Java", "category": "Backend", "proficiency": 90, "githubUrls": ["https://github.com/OnyxALeroy/todo-app", "https://github.com/OnyxALeroy/wool-displayer", "https://github.com/OnyxALeroy/2048", "https://github.com/OnyxALeroy/Album-Photo-with-JavaFX"] },
-  { "id": 2, "name": "Spring Boot", "category": "Backend", "proficiency": 85, "githubUrls": [] },
-  { "id": 3, "name": "C / C++", "category": "Backend", "proficiency": 80, "githubUrls": ["https://github.com/OnyxALeroy/PP2I2-RPG"] },
-  { "id": 3, "name": "C#", "category": "Backend", "proficiency": 80, "githubUrls": ["https://github.com/OnyxALeroy/IA-Pacman"] },
-  { "id": 3, "name": "Haskel", "category": "Backend", "proficiency": 50, "githubUrls": ["https://github.com/OnyxALeroy/Haskell-Encoding"] },
-  { "id": 3, "name": "Python", "category": "Backend", "proficiency": 90, "githubUrls": ["https://github.com/OnyxALeroy/Cephalon-Onni"] },
-  { "id": 4, "name": "JavaScript", "category": "Frontend", "proficiency": 60, "githubUrls": [] },
-  { "id": 5, "name": "TypeScript", "category": "Frontend", "proficiency": 60, "githubUrls": ["https://github.com/OnyxALeroy/Cephalon-Onni"] },
-  { "id": 6, "name": "React", "category": "Frontend", "proficiency": 65, "githubUrls": [] },
-  { "id": 7, "name": "Vue.js", "category": "Frontend", "proficiency": 80, "githubUrls": ["https://github.com/OnyxALeroy/Cephalon-Onni"] },
-  { "id": 8, "name": "PostgreSQL", "category": "Database", "proficiency": 90, "githubUrls": ["https://github.com/OnyxALeroy/Cephalon-Onni"] },
-  { "id": 9, "name": "MongoDB", "category": "Database", "proficiency": 75, "githubUrls": ["https://github.com/OnyxALeroy/Protein-Data-Analysis"] },
-  { "id": 10, "name": "Docker", "category": "DevOps", "proficiency": 70, "githubUrls": ["https://github.com/OnyxALeroy/Cephalon-Onni"] },
-  { "id": 11, "name": "Git", "category": "DevOps", "proficiency": 85, "githubUrls": ["https://github.com/OnyxALeroy/Cephalon-Onni", "https://github.com/OnyxALeroy/PP2I2-RPG", "https://github.com/OnyxALeroy/todo-app", "https://github.com/OnyxALeroy/IA-Pacman"] },
-  { "id": 11, "name": "Unity", "category": "Misc", "proficiency": 85, "githubUrls": ["https://github.com/OnyxALeroy/IA-Pacman"] },
-  { "id": 12, "name": "Agile / Scrum", "category": "Misc", "proficiency": 70, "githubUrls": [] },
-  { "id": 13, "name": "Linux", "category": "Misc", "proficiency": 50, "githubUrls": [] }
+  {
+    "id": "backend",
+    "label": { "fr": "Backend", "en": "Backend" },
+    "skills": [
+      { "name": "Java" },
+      { "name": "Spring Boot" },
+      { "name": "PHP" },
+      { "name": "Symfony" },
+      { "name": "Python" },
+      { "name": "FastAPI" },
+      { "name": "C / C++", "aliases": ["C", "C++"] },
+      { "name": "C#" },
+      { "name": "Haskell" }
+    ]
+  },
+  {
+    "id": "frontend",
+    "label": { "fr": "Frontend", "en": "Frontend" },
+    "skills": [
+      { "name": "TypeScript" },
+      { "name": "Vue.js" },
+      { "name": "Angular" },
+      { "name": "Twig / Stimulus", "aliases": ["Twig", "Stimulus"] },
+      { "name": "Tailwind CSS" },
+      { "name": "HTML / CSS" }
+    ]
+  },
+  {
+    "id": "data",
+    "label": { "fr": "Données", "en": "Data" },
+    "skills": [
+      { "name": "PostgreSQL" },
+      { "name": "MySQL" },
+      { "name": "MongoDB" },
+      { "name": "Redis" },
+      { "name": "JPA / Hibernate", "aliases": ["Hibernate"] },
+      { "name": "Doctrine" },
+      { "name": "Flyway" }
+    ]
+  },
+  {
+    "id": "devops",
+    "label": { "fr": "DevOps", "en": "DevOps" },
+    "skills": [
+      { "name": "Docker" },
+      { "name": "GitLab CI" },
+      { "name": "GitHub Actions" },
+      { "name": "Jenkins" },
+      { "name": "Linux" },
+      { "name": "Git" }
+    ]
+  },
+  {
+    "id": "quality",
+    "label": { "fr": "Qualité & tests", "en": "Quality & testing" },
+    "skills": [
+      { "name": "JUnit / Mockito", "aliases": ["JUnit", "Mockito"] },
+      { "name": "PHPUnit" },
+      { "name": "Playwright" },
+      { "name": "Gatling" },
+      { "name": "SonarQube" },
+      { "name": "PHPStan / Rector", "aliases": ["PHPStan", "Rector"] }
+    ]
+  },
+  {
+    "id": "security",
+    "label": { "fr": "Sécurité & intégration", "en": "Security & integration" },
+    "skills": [
+      { "name": "Keycloak" },
+      { "name": "OAuth2 / JWT", "aliases": ["JWT"] },
+      { "name": "SOAP" },
+      { "name": "REST" }
+    ]
+  },
+  {
+    "id": "other",
+    "label": { "fr": "Autres", "en": "Other" },
+    "skills": [
+      { "name": "Unity" },
+      { "name": "libGDX" },
+      { "name": "LLM locaux (Ollama)", "aliases": ["Ollama"] },
+      { "name": "Android" },
+      { "name": "Agile / Scrum" }
+    ]
+  }
 ]

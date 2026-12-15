@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Haskell-Encoding",
+    "url": "https://github.com/OnyxALeroy/Haskell-Encoding",
+    "description": { "fr": "Algorithmes d'encodage en Haskell.", "en": "Encoding algorithms in Haskell." },
+    "stack": ["Haskell"]
+  },
+  {
+    "name": "Protein-Data-Analysis",
+    "url": "https://github.com/OnyxALeroy/Protein-Data-Analysis",
+    "description": { "fr": "Analyse de données de protéines en Python.", "en": "Protein data analysis in Python." },
+    "stack": ["Python"]
+  },
+  {
+    "name": "Album-Photo-with-JavaFX",
+    "url": "https://github.com/OnyxALeroy/Album-Photo-with-JavaFX",
+    "description": { "fr": "Album photo de bureau en JavaFX.", "en": "Desktop photo album in JavaFX." },
+    "stack": ["Java", "JavaFX"]
+  },
+  {
+    "name": "2048",
+    "url": "https://github.com/OnyxALeroy/2048",
+    "description": { "fr": "Le jeu 2048 en Java.", "en": "The 2048 game in Java." },
+    "stack": ["Java"]
+  },
+  {
+    "name": "wool-displayer",
+    "url": "https://github.com/OnyxALeroy/wool-displayer",
+    "description": { "fr": "Micro-mod Minecraft.", "en": "Minecraft micro-mod." },
+    "stack": ["Java"]
+  },
+  {
+    "name": "Minecraft-Server",
+    "url": "https://github.com/OnyxALeroy/Minecraft-Server",
+    "description": {
+      "fr": "Serveur Minecraft moddé sous Docker, avec script de gestion et sauvegardes vérifiées.",
+      "en": "Dockerized modded Minecraft server, with a management script and verified backups."
+    },
+    "stack": ["Docker", "Shell"]
+  }
+]

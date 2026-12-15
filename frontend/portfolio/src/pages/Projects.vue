@@ -1,318 +1,258 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { marked } from 'marked'
-import projectsData from '@/data/projects.json'
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useLocale } from '@/composables/useLocale'
+import { allTechnologies, minorRepos, projects } from '@/data'
+import type { ProjectKind } from '@/types/content'
+import ProjectCard from '@/components/ProjectCard.vue'
+import TechTag from '@/components/TechTag.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
-const projects = ref(projectsData)
-const loading = ref(true)
+const { t, loc } = useLocale()
+const route = useRoute()
+const router = useRouter()
 
-onMounted(() => {
-  setTimeout(() => {
-    loading.value = false
-  }, 1000)
+const kinds: ProjectKind[] = ['pro', 'perso', 'school']
+
+// Filters live in the query string so they can be shared and survive navigation.
+const kind = computed(() => {
+  const value = route.query.kind
+  return kinds.includes(value as ProjectKind) ? (value as ProjectKind) : null
+})
+const tech = computed(() => {
+  const value = route.query.tech
+  return typeof value === 'string' && allTechnologies.includes(value) ? value : null
 })
 
-if (import.meta.hot) {
-  import.meta.hot.accept(() => {
-    loading.value = true
-    setTimeout(() => {
-      loading.value = false
-    }, 1000)
-  })
+function setFilter(key: 'kind' | 'tech', value: string | null) {
+  const query = { ...route.query }
+  if (value) query[key] = value
+  else delete query[key]
+  router.replace({ query })
 }
 
-function techList(technologies: string): string[] {
-  return technologies.split(', ').filter(Boolean)
-}
+// Only technologies shared by several projects are shown by default, plus the selected one.
+const techCounts = new Map(allTechnologies.map((name) => [name, projects.filter((p) => p.stack.includes(name)).length]))
+const showAllTech = ref(false)
+const visibleTech = computed(() =>
+  showAllTech.value
+    ? allTechnologies
+    : allTechnologies.filter((name) => (techCounts.get(name) ?? 0) > 1 || name === tech.value),
+)
+const hiddenTechCount = allTechnologies.filter((name) => (techCounts.get(name) ?? 0) <= 1).length
 
-function renderMd(md: string): string {
-  return marked.parse(md) as string
-}
+const countByKind = computed(() =>
+  Object.fromEntries(kinds.map((k) => [k, projects.filter((p) => p.kind === k).length])),
+)
+
+const filtered = computed(() =>
+  projects.filter(
+    (p) => (!kind.value || p.kind === kind.value) && (!tech.value || p.stack.includes(tech.value)),
+  ),
+)
 </script>
 
 <template>
-  <div class="projects-page">
-    <div v-if="loading" class="loader">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    <div v-else class="page">
-      <div class="container">
-        <h1 class="page__title">Projects</h1>
+  <div class="page container">
+    <h1 class="page__title">{{ t.projects.title }}</h1>
+    <p class="page__lead">{{ t.projects.lead }}</p>
 
-        <div v-if="projects.length" class="projects-grid">
-          <div v-for="project in projects" :key="project.id" class="project-card">
-            <img
-              v-if="project.imageUrl"
-              :src="project.imageUrl"
-              :alt="project.title"
-              class="project__image"
-            />
-            <div class="project__body">
-              <h2 class="project__title">{{ project.title }}</h2>
-              <p class="project__desc">{{ project.description }}</p>
-              <div
-                v-if="project.details"
-                class="project__details"
-                v-html="renderMd(project.details)"
-              ></div>
-              <div v-if="project.technologies" class="project__tags">
-                <span
-                  v-for="tech in techList(project.technologies)"
-                  :key="tech"
-                  class="tag"
-                >
-                  {{ tech }}
-                </span>
-              </div>
-            </div>
-            <div class="project__footer">
-              <a
-                v-if="project.projectUrl"
-                :href="project.projectUrl"
-                target="_blank"
-                rel="noopener"
-                class="btn btn--primary"
-              >
-                Live Demo
-              </a>
-              <a
-                v-if="project.githubUrl"
-                :href="project.githubUrl"
-                target="_blank"
-                rel="noopener"
-                class="btn btn--outline"
-              >
-                Source
-              </a>
-            </div>
-          </div>
-        </div>
+    <div class="filters">
+      <div class="filters__row" role="group" :aria-label="t.projects.filterKind">
+        <button
+          class="chip"
+          :class="{ 'chip--active': !kind }"
+          :aria-pressed="!kind"
+          @click="setFilter('kind', null)"
+        >
+          {{ t.projects.all }} <span class="chip__count mono">{{ projects.length }}</span>
+        </button>
+        <button
+          v-for="k in kinds"
+          :key="k"
+          class="chip"
+          :class="{ 'chip--active': kind === k }"
+          :aria-pressed="kind === k"
+          @click="setFilter('kind', kind === k ? null : k)"
+        >
+          {{ t.projects.kind[k] }} <span class="chip__count mono">{{ countByKind[k] }}</span>
+        </button>
+      </div>
 
-        <p v-else class="empty">No projects to display.</p>
+      <div class="filters__row filters__row--tech" role="group" :aria-label="t.projects.filterTech">
+        <span class="filters__label mono">{{ t.projects.filterTech }}</span>
+        <button
+          v-for="name in visibleTech"
+          :key="name"
+          class="tech-btn"
+          :aria-pressed="tech === name"
+          @click="setFilter('tech', tech === name ? null : name)"
+        >
+          <TechTag :label="name" :active="tech === name" />
+        </button>
+        <button v-if="hiddenTechCount" class="more-tech mono" :aria-expanded="showAllTech" @click="showAllTech = !showAllTech">
+          {{ showAllTech ? t.projects.lessTech : `+${hiddenTechCount} ${t.projects.moreTech}` }}
+        </button>
       </div>
     </div>
+
+    <div v-if="filtered.length" class="grid">
+      <ProjectCard v-for="project in filtered" :key="project.slug" :project="project" :highlight-tech="tech" />
+    </div>
+    <div v-else class="empty card">
+      <p>{{ t.projects.empty }}</p>
+      <button class="btn btn--ghost btn--sm" @click="router.replace({ query: {} })">
+        {{ t.projects.reset }}
+      </button>
+    </div>
+
+    <section class="others" aria-labelledby="others-title">
+      <h2 id="others-title" class="others__title">{{ t.projects.others }}</h2>
+      <p class="muted">{{ t.projects.othersLead }}</p>
+      <ul class="others__list">
+        <li v-for="repo in minorRepos" :key="repo.name" class="others__item">
+          <a :href="repo.url" target="_blank" rel="noopener" class="others__link mono">
+            {{ repo.name }}
+            <AppIcon name="external" :size="13" />
+            <span class="sr-only">{{ t.a11y.external }}</span>
+          </a>
+          <span class="muted">{{ loc(repo.description) }}</span>
+          <span class="others__stack mono">{{ repo.stack.join(' · ') }}</span>
+        </li>
+      </ul>
+    </section>
   </div>
 </template>
 
 <style scoped>
-.projects-page {
-  min-height: calc(100vh - 60px - 4rem);
-  display: flex;
-  flex-direction: column;
-}
-
-.loader {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  flex: 1;
-}
-
-.loader span {
-  width: 14px;
-  height: 14px;
-  border-radius:50%;
-  background:#38bdf8;
-  animation:bounce .8s infinite ease-in-out;
-}
-
-.loader span:nth-child(2) {
-  animation-delay: 0.15s;
-}
-
-.loader span:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
-    opacity: 0.5;
-  }
-  50% {
-    transform:translateY(-14px);
-    opacity: 1;
-  }
-}
-
-.page {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.page__title {
-  color: var(--accent-light);
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 1.5rem;
-}
-
-.projects-grid {
+.filters {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
 }
 
-.project-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  transition: all 0.2s;
-}
-
-.project__image {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 6px;
-  margin-bottom: 0.5rem;
-}
-
-.project-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.project__title {
-  color: var(--text-heading);
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-
-.project__body {
-  flex: 1;
-}
-
-.project__desc {
-  color: var(--text-bio);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.project__details {
-  color: var(--text-bio);
-  font-size: 0.9rem;
-  line-height: 1.7;
-}
-
-.project__details :deep(h1),
-.project__details :deep(h2),
-.project__details :deep(h3),
-.project__details :deep(h4) {
-  color: var(--text-heading);
-  margin: 1rem 0 0.5rem;
-  font-size: 1rem;
-}
-
-.project__details :deep(h2) {
-  font-size: 1.05rem;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.3rem;
-}
-
-.project__details :deep(ul),
-.project__details :deep(ol) {
-  padding-left: 1.25rem;
-  margin: 0.4rem 0;
-}
-
-.project__details :deep(li) {
-  margin-bottom: 0.25rem;
-}
-
-.project__details :deep(strong) {
-  color: var(--text-heading);
-}
-
-.project__details :deep(code) {
-  background: rgba(168, 85, 247, 0.08);
-  padding: 0.15rem 0.4rem;
-  border-radius: 3px;
-  font-size: 0.85em;
-}
-
-.project__details :deep(p) {
-  margin: 0.4rem 0;
-}
-
-.project__tags {
+.filters__row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  align-items: center;
+  gap: var(--space-2);
 }
 
-.tag {
-  background: rgba(168, 85, 247, 0.1);
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 500;
-  padding: 0.25rem 0.65rem;
-  border-radius: 4px;
+.filters__label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-right: var(--space-2);
 }
 
-.project__footer {
-  display: flex;
-  gap: 0.75rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    background-color 0.15s;
 }
 
-.btn {
-  padding: 0.5rem 1.25rem;
-  border-radius: 4px;
-  font-weight: 600;
-  font-size: 0.85rem;
-  transition: all 0.2s;
+.chip:hover {
+  color: var(--text-heading);
+  border-color: var(--text-dim);
 }
 
-.btn:hover {
-  text-decoration: none;
-}
-
-.btn--primary {
+.chip--active {
+  color: var(--accent-contrast);
   background: var(--accent);
-  color: var(--btn-text);
+  border-color: var(--accent);
 }
 
-.btn--primary:hover {
-  background: var(--accent-hover);
+.chip--active:hover {
+  color: var(--accent-contrast);
+  border-color: var(--accent);
 }
 
-.btn--outline {
-  border: 1px solid var(--accent);
+.chip__count {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.tech-btn {
+  border-radius: 999px;
+}
+
+.tech-btn:hover :deep(.tag) {
+  color: var(--text-heading);
+  border-color: var(--border-strong);
+}
+
+.more-tech {
+  font-size: 0.75rem;
   color: var(--accent);
+  padding: 0.15rem 0.4rem;
 }
 
-.btn--outline:hover {
-  background: var(--accent);
-  color: var(--btn-text);
+.more-tech:hover {
+  text-decoration: underline;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-6);
 }
 
 .empty {
-  color: var(--text-dim);
-  font-style: italic;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-12);
+  color: var(--text-muted);
 }
 
-@media (max-width: 768px) {
-  .projects-grid {
+.others {
+  margin-top: var(--space-24);
+}
+
+.others__title {
+  font-size: 1.35rem;
+  margin-bottom: var(--space-2);
+}
+
+.others__list {
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.others__item {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 2fr auto;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.others__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.others__stack {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+@media (max-width: 700px) {
+  .others__item {
     grid-template-columns: 1fr;
-  }
-
-  .project__footer {
-    flex-direction: column;
-  }
-
-  .project__footer .btn {
-    text-align: center;
+    gap: var(--space-1);
   }
 }
 </style>

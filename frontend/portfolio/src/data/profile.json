@@ -1,0 +1,34 @@
+{
+  "name": "Antoine Dupret",
+  "handle": "OnyxALeroy",
+  "title": {
+    "fr": "Développeur Full-Stack",
+    "en": "Full-Stack Developer"
+  },
+  "tagline": {
+    "fr": "Je conçois des applications métier robustes — backends Java/Spring et Symfony, interfaces Vue et Angular — et je modernise du code legacy sans casser l'existant.",
+    "en": "I build robust business applications — Java/Spring and Symfony backends, Vue and Angular front-ends — and I modernize legacy code without breaking what works."
+  },
+  "bio": {
+    "fr": [
+      "Développeur full-stack chez Actimage à Metz, je travaille sur des applications métier pour le secteur public : plateformes de collecte et de contrôle de données, référentiels nationaux, outils de gestion de patrimoine. J'y ai conçu un backend Java/Spring Boot de traitement de données à partir de zéro, mené des montées de version majeures (Java 21, Spring Boot 4, Keycloak) et livré des fonctionnalités complètes sur des applications Symfony.",
+      "J'aime comprendre le métier avant d'écrire du code, et je tiens à un code lisible, testé et outillé : analyse statique, tests de bout en bout, Docker et intégration continue font partie de mon quotidien.",
+      "En dehors du travail, je continue à expérimenter : ScrutinClair rend les votes du Parlement lisibles grâce à l'open data et à un LLM local, Cephalon-Onni aide les joueurs de Warframe, et je prototype des jeux vidéo en Java et C#."
+    ],
+    "en": [
+      "Full-stack developer at Actimage in Metz, France, I work on business applications for the public sector: data collection and validation platforms, national registries, heritage management tools. There I designed a Java/Spring Boot data-processing backend from scratch, led major upgrades (Java 21, Spring Boot 4, Keycloak) and shipped complete features on Symfony applications.",
+      "I like to understand the business domain before writing code, and I care about readable, tested and well-tooled code: static analysis, end-to-end tests, Docker and continuous integration are part of my daily routine.",
+      "Outside work I keep experimenting: ScrutinClair makes parliamentary votes readable using open data and a local LLM, Cephalon-Onni helps Warframe players, and I prototype video games in Java and C#."
+    ]
+  },
+  "location": {
+    "fr": "Metz, France",
+    "en": "Metz, France"
+  },
+  "availability": null,
+  "email": "antoinedupret6@gmail.com",
+  "phone": "+33 7 83 87 10 70",
+  "githubUrl": "https://github.com/OnyxALeroy",
+  "linkedinUrl": "https://www.linkedin.com/in/antoine-dupret-a59229349",
+  "siteUrl": "https://onyxaleroy.github.io"
+}
